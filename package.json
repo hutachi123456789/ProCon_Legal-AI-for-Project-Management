@@ -1,0 +1,36 @@
+{
+  "name": "tar-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "db:migrate": "pnpm --filter api prisma migrate dev",
+    "db:deploy": "pnpm --filter api prisma migrate deploy",
+    "db:seed": "pnpm --filter api prisma db seed",
+    "worker": "pnpm --filter api worker",
+    "worker:dev": "pnpm --filter api worker:dev",
+    "sla-checker": "pnpm --filter api sla-checker",
+    "sla-checker:dev": "pnpm --filter api sla-checker:dev",
+    "rag-updater": "pnpm --filter api rag-updater",
+    "rag-updater:dev": "pnpm --filter api rag-updater:dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@clerk/shared",
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "msgpackr-extract",
+      "msw",
+      "prisma",
+      "tesseract.js",
+      "unrs-resolver"
+    ]
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0"
+  }
+}
