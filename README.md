@@ -1,10 +1,17 @@
 # ProCon — AI-Powered Construction Contract Management
 
-AI-driven contract management for construction and Turnaround (TAR) projects. Upload contract PDFs/DOCX files, automatically extract milestones with AI, compare contract versions with side-by-side diff, track progress on a real-time dashboard, and manage approval workflows with SLA enforcement.
+ProCon is an AI-driven contract intelligence platform for construction, EPC, procurement, and Turnaround (TAR) project teams. It turns static PDF/DOCX contracts into structured, reviewable, and operational data that managers can use to track obligations, milestones, risks, approvals, and compliance decisions in real time.
+
+Contract management in complex projects is often spread across files, spreadsheets, emails, and manual review notes. ProCon centralizes that workflow: AI extracts key contract data, rule-based validation checks it against company policy, human reviewers confirm or correct the output, and every decision becomes part of a continuously improving source of truth.
+
+The platform is built around one practical goal: help project leaders answer contract questions faster without losing evidence, auditability, or human control. Legal AI review, compliance checks, and manager Q&A are designed to show citations and source references wherever possible, so high-level decisions can be traced back to contract clauses, policies, and playbooks.
 
 ## Features
 
 - **AI Contract Parsing** — Upload PDF/DOCX contracts and extract milestones, obligations, penalties, payment triggers, equipment lists, and key dates. Includes OCR fallback for scanned documents.
+- **Legal AI Review** — Review extracted clauses against company playbooks, flag legal risk, recommend actions, and show source citations.
+- **Compliance Checks** — Evaluate proposed actions against internal policy or regulatory rules before managers approve risky steps.
+- **Manager Q&A** — Ask contract, policy, and risk questions in natural language with evidence references for auditability.
 - **Contract Version Diff** — Side-by-side PDF comparison with text-level highlighting (additions, deletions, modifications), synchronized scrolling, and keyboard navigation.
 - **Individual Milestone Review** — Accept or reject each AI-extracted milestone individually. Accepted milestones are created instantly; rejected milestones require a reason and are removed from the review queue.
 - **ProCon Command Dashboard** — Real-time KPIs with RAG status donut chart, cumulative cost burn vs planned budget, contracts-at-risk table, and overdue milestone panel.
