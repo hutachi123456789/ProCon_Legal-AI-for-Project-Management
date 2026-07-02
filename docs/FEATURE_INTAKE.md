@@ -148,3 +148,44 @@ Docs: permissions, account-settings, audit-log.
 Story: docs/stories/epics/E02-access-control/US-014-manager-updates-role.md.
 Validation: unit, integration, E2E.
 ```
+
+## ProCon Local Risk Additions
+
+These local rules extend the generic checklist for this repository.
+
+Always classify work as high-risk when it touches any of:
+
+- `apps/api/src/middleware/auth.ts`, `rls.ts`, or `authorization.ts`.
+- `apps/api/src/services/rbac.ts`.
+- `apps/api/src/services/approval.ts` or approval SLA escalation behavior.
+- `apps/api/src/services/legal-intelligence.ts`.
+- `apps/api/prisma/schema.prisma` or migrations.
+- `EvidenceReference`, `LegalSourceType`, source citations, or source
+  verification behavior.
+- Compliance verdict logic: proceed, proceed with conditions, requires review,
+  blocked.
+- Legal risk severity logic: green, yellow, red.
+- Multi-org visibility between owner, EPC contractor, and PMC organizations.
+- Audit logging for legal, approval, compliance, contract, milestone, or cost
+  decisions.
+
+Classify work as normal with stronger validation when it touches:
+
+- AI extraction prompts or provider clients without changing legal/evidence
+  contracts.
+- Dashboard RAG health scoring.
+- Contract diff rendering or source panel UI.
+- Worker scheduling or queue behavior that does not change durable records.
+
+Tiny lane is allowed for docs-only harness changes, copy changes, local setup
+notes, or command-map updates when they do not alter product behavior,
+authorization, data contracts, or validation requirements.
+
+When a task mentions "agent" in this repo, classify whether it means:
+
+- development agent: the coding agent using Harness, or
+- product agent: a ProCon runtime feature from
+  `docs/fable-agentic-handoff.md`.
+
+If unclear and implementation would touch app behavior, treat it as normal or
+high-risk until clarified.
