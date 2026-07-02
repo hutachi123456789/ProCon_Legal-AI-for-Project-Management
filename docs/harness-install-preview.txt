@@ -1,0 +1,65 @@
+Harness Phase 0 dry-run preview
+Date: 2026-07-03
+Source script: https://raw.githubusercontent.com/hoangnb24/repository-harness/main/scripts/install-harness.ps1
+Command: C:\tmp\install-harness.ps1 -Directory C:\ProCon_Legal-AI-for-Project-Management -Merge -DryRun
+
+Plan review notes:
+- The Bash command in the plan cannot run in this Windows environment because bash.exe routes to WSL, and WSL has no /bin/bash.
+- The PowerShell installer supports the same merge and dry-run workflow and was used instead.
+- The dry-run does not modify existing ProCon product docs. It skips the existing root README.md and would create new harness files under currently missing paths.
+- The real install would append harness durable-layer rules to .gitignore and download/verify harness-cli-windows-x64.exe.
+- Do not use override mode for this repository.
+
+Dry-run output:
+
+Continuing with merge. Existing files will be skipped.
+Harness source: https://raw.githubusercontent.com/hoangnb24/repository-harness/main
+Harness CLI source: https://github.com/hoangnb24/repository-harness/releases/download/harness-cli-v0.1.10
+Target project: C:\ProCon_Legal-AI-for-Project-Management
+create   AGENTS.md
+skip     README.md (merge keeps existing file)
+create   docs/ARCHITECTURE.md
+create   docs/CONTEXT_RULES.md
+create   docs/FEATURE_INTAKE.md
+create   docs/GLOSSARY.md
+create   docs/HARNESS.md
+create   docs/HARNESS_AUDIT.md
+create   docs/HARNESS_BACKLOG.md
+create   docs/HARNESS_COMPONENTS.md
+create   docs/HARNESS_MATURITY.md
+create   docs/IMPROVEMENT_PROTOCOL.md
+create   docs/README.md
+create   docs/TEST_MATRIX.md
+create   docs/TOOL_REGISTRY.md
+create   docs/TRACE_SPEC.md
+create   docs/decisions/0001-harness-first-development.md
+create   docs/decisions/0002-post-spec-product-lifecycle.md
+create   docs/decisions/0003-generic-spec-intake-harness.md
+create   docs/decisions/0004-sqlite-durable-layer.md
+create   docs/decisions/0005-prebuilt-rust-harness-cli.md
+create   docs/decisions/0006-phase-4-benchmark-triage.md
+create   docs/decisions/0007-improvement-proposal-rules.md
+create   docs/decisions/README.md
+create   docs/product/README.md
+create   docs/stories/README.md
+create   docs/stories/backlog.md
+create   docs/templates/decision.md
+create   docs/templates/spec-intake.md
+create   docs/templates/story.md
+create   docs/templates/validation-report.md
+create   docs/templates/high-risk-story/design.md
+create   docs/templates/high-risk-story/execplan.md
+create   docs/templates/high-risk-story/overview.md
+create   docs/templates/high-risk-story/validation.md
+create   scripts/README.md
+create   scripts/schema/001-init.sql
+create   scripts/schema/002-story-verify.sql
+create   scripts/schema/003-tool-registry.sql
+create   scripts/schema/004-intervention.sql
+create   scripts/schema/005-tool-extensions.sql
+update   .gitignore (append harness rules)
+download harness-cli-windows-x64.exe -> scripts/bin/harness-cli.exe
+verify   harness-cli-windows-x64.exe.sha256
+
+Done. Created: 41, updated: 1, skipped: 1.
+Existing files were left untouched. Re-run with -Force to overwrite with backups.
