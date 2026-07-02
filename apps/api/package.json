@@ -14,6 +14,7 @@
     "rag-updater": "node dist/workers/rag-updater.js",
     "rag-updater:dev": "tsx --env-file=.env src/workers/rag-updater.ts",
     "lint": "tsc --noEmit",
+    "test": "vitest run",
     "prisma": "prisma",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
@@ -51,6 +52,7 @@
     "@types/pdf-parse": "^1.1.4",
     "prisma": "^6.3.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.9"
   }
 }

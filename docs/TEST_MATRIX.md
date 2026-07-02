@@ -19,7 +19,7 @@ proof debt: implemented product behavior without automated proof remains
 | Story | Contract | Unit | Integration | E2E | Platform | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PROCON-CONTRACT-UPLOAD | Contract upload stores PDF/DOCX metadata and queues parsing | no | no | no | no | in_progress | `apps/api/src/routes/contracts.ts`; no automated proof |
-| PROCON-AI-CHUNKING | Contract text is split into bounded chunks with overlap | yes | no | no | no | implemented | `apps/api/src/services/ai/__tests__/chunker.test.ts` |
+| PROCON-AI-CHUNKING | Contract text is split into bounded chunks with overlap | yes | no | no | no | implemented | `pnpm --filter api test` |
 | PROCON-AI-EXTRACTION | AI extraction returns milestones, obligations, penalties, payment triggers, key dates, equipment | no | no | no | no | in_progress | `apps/api/src/services/ai/*`; no automated proof |
 | PROCON-VERSION-DIFF | Contract versions can be diffed and rendered side-by-side | no | no | no | no | in_progress | `apps/api/src/services/diff/*`, `apps/web/components/contracts/diff-viewer/*`; no automated proof |
 | PROCON-SOURCE-VERIFY | AI-extracted items can link back to source text/PDF evidence | no | no | no | no | in_progress | `apps/web/components/contracts/source-panel.tsx`, `pdf-viewer.tsx`; no automated proof |
