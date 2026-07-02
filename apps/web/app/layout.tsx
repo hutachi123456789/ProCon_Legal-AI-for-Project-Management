@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { ClerkProvider } from '@clerk/nextjs';
 import "./global.css";
 import { Providers } from '@/lib/providers';
 
-const inter = Inter({ subsets: ["latin"] });
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  display: "swap",
+});
 const skipAuth = process.env.NEXT_PUBLIC_SKIP_AUTH === 'true';
 
 export const metadata: Metadata = {
@@ -33,7 +36,7 @@ export default function RootLayout({
             })();
           `}} />
         </head>
-        <body className={`${inter.className} min-h-screen bg-trust-blue text-white overflow-x-hidden antialiased flex flex-col`}>
+        <body className={`${geistSans.className} min-h-screen bg-trust-blue text-white overflow-x-hidden antialiased flex flex-col`}>
           <Providers>{children}</Providers>
         </body>
       </html>
