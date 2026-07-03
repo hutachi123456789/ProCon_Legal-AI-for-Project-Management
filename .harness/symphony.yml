@@ -5,6 +5,11 @@ symphony:
 
 agent:
   adapter: codex
+  command:
+    - cmd
+    - /C
+    - C:\Users\ngocc\AppData\Roaming\npm\codex.cmd
+    - app-server
   timeout_minutes: 120
 
 pull_request:

@@ -42,6 +42,11 @@ volume build, local Symphony configuration, and the first local pilot smokes.
   git, worktree, repo root, Harness DB, `harness-cli`, `HARNESS_DB_PATH`,
   operation log, changeset sync, `.gitignore`, Codex agent adapter, and PR
   adapter.
+- Updated `.harness/symphony.yml` to call the Windows Codex command wrapper
+  explicitly through `cmd /C C:\Users\ngocc\AppData\Roaming\npm\codex.cmd
+  app-server`. This avoids Rust resolving the non-executable npm shim
+  `C:\Users\ngocc\AppData\Roaming\npm\codex`, which failed with
+  `Access is denied. (os error 5)`.
 - Ran an isolated prepare-only pilot for `US-SYM-001`; Symphony created a
   worktree, copied Harness DB state, and wrote a run contract.
 - Ran a tiny `--here --prepare-only` pilot through temporary story
@@ -59,12 +64,13 @@ volume build, local Symphony configuration, and the first local pilot smokes.
 
 Phase 6B can now build and run `harness-symphony`, and `doctor` is green.
 Prepare-only pilots succeeded for both isolated worktree and tiny `--here`
-paths.
+paths. The Windows Codex spawn issue is fixed by the explicit `codex.cmd`
+configuration.
 
-The remaining blocker is the full execute/PR pilot path. This Symphony build
-exposes `run --prepare-only`, but it does not expose a CLI command to continue
-or cancel an already prepared run. Running the same story after prepare-only
-tries to create a new run and fails on the active lock:
+The first remaining blocker is prepared-run lifecycle control. This Symphony
+build exposes `run --prepare-only`, but it does not expose a CLI command to
+continue or cancel an already prepared run. Running the same story after
+prepare-only tries to create a new run and fails on the active lock:
 
 ```text
 error: active run already exists: run_1783097200265089700_24448_0.
@@ -75,16 +81,28 @@ Both prepared runs were therefore recorded as `cancelled` in local Symphony
 state after writing review artifacts. Backlog #8 now tracks adding
 `runs continue <run_id>` and `runs cancel <run_id>`, or equivalent behavior.
 
+The second remaining blocker appears after bypassing prepare-only and launching
+`harness-symphony run US-SYM-001` directly. Run
+`run_1783097864326898200_6240_0` started the Codex app-server successfully and
+recorded 504 app-server events, including `turn/started`, command output, and
+agent messages. It then failed after the configured timeout:
+
+```text
+error: codex app-server failed: timed out after 120 minute(s). Last app-server method: turn-state:notFound:019f28ea-6326-7bc0-8c8f-3fcd5213b9f2; events: 504; see C:\ProCon_Legal-AI-for-Project-Management\.harness\runs\run_1783097864326898200_6240_0\APP_SERVER_EVENTS.jsonl
+```
+
+The run did not produce the required
+`.harness/runs/run_1783097864326898200_6240_0/RESULT.json` in the worktree, so
+there was no changeset to promote, review, sync, or PR.
+
 The plan explicitly says to stop at 6B and record a blocker instead of working
 around missing or unusable Symphony prerequisites.
 
 ## Not Attempted
 
-- Did not launch the full Codex agent execution pilot from a prepared run because
-  the CLI lacks a continue command for prepared runs.
 - Did not create a PR because PR creation requires a finished run.
-- Did not run review/sync on a real changeset because prepare-only runs did not
-  produce a changeset.
+- Did not run review/sync on a real changeset because neither prepare-only nor
+  direct full execution produced a completed changeset.
 
 ## Resume Steps
 
@@ -92,16 +110,21 @@ around missing or unusable Symphony prerequisites.
    Suggested upstream behavior: `runs continue <run_id>` and
    `runs cancel <run_id>`, or make `run <story_id>` continue a matching prepared
    run.
-2. Re-run an isolated normal story from prepare through full execution.
-3. When a run completes with a changeset, run PR creation/retry, human review,
+2. Investigate the Codex app-server adapter timeout where Symphony polls a
+   `turn_id` that is later reported as not found.
+3. Re-run an isolated normal story from prepare through full execution.
+4. When a run completes with a changeset, run PR creation/retry, human review,
    sync, and rebuild against that real changeset.
-4. Keep `single_active_run: true` until those pilots are clean.
+5. Keep `single_active_run: true` until those pilots are clean.
 
 Unresolved questions:
 
 - Should the missing prepared-run continue/cancel commands be implemented
   upstream in `repository-harness`, or should Phase 6 use a different pilot
   sequence that does not rely on prepare-only?
+- Does the Symphony Codex adapter need to treat agent message completion,
+  command execution completion, or app-server disconnect differently instead of
+  relying on `thread/turns/list` for the active turn id?
 - Does Docker Desktop need repair after the failed `docker-desktop` WSL package
   install attempt?
 - Should Phase 6 push/open a PR to obtain a real GitHub Actions green check

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "run_id": "run_1783097864326898200_6240_0",
+  "story_id": "US-SYM-001",
+  "outcome": "failed",
+  "summary_path": ".harness/runs/run_1783097864326898200_6240_0/SUMMARY.md",
+  "validation": {
+    "commands": [
+      {
+        "command": "harness-symphony run US-SYM-001 --repo-root C:\\ProCon_Legal-AI-for-Project-Management",
+        "result": "fail"
+      },
+      {
+        "command": "harness-symphony status --repo-root C:\\ProCon_Legal-AI-for-Project-Management",
+        "result": "pass"
+      }
+    ]
+  }
+}
