@@ -60,20 +60,22 @@ Positive:
 
 Tradeoffs:
 
-- Symphony adoption pauses until `harness-symphony` can be built or otherwise
-  provided.
+- Symphony adoption pauses until the repo-local `harness-cli` can be refreshed
+  with Symphony prerequisite support and `harness-symphony doctor` passes.
 - Worktree runs may need dependency install time unless a shared pnpm store is
   configured.
 - CI green status still requires a real branch push or pull request.
 
 ## Follow-Up
 
-- Resolve Microsoft Defender Exploit Guard rule
-  `01443614-CD74-433A-B99E-2ECDC07BFC25` for trusted local Cargo build outputs,
-  or build `harness-symphony` on another trusted machine.
+- Allow trusted rebuilt Harness binaries under the ProCon repo path, or copy in
+  a trusted prebuilt `harness-cli` with `HARNESS_DB_PATH` and operation-log
+  support.
 - Reuse the D: setup created during Phase 6:
   `D:\Git\codex-harness-symphony\repository-harness` on branch `develop`,
   commit `5a0a62a`, with Rust homes under `D:\Git\codex-harness-symphony`.
-- Build `cargo build -p harness-symphony`, then resume Phase 6B.
-- After build succeeds, create `.harness/symphony.yml`, update `.gitignore`,
-  and run `harness-symphony doctor` before any pilot run.
+- Reuse the built D: binaries:
+  `D:\Git\codex-harness-symphony\target\debug\harness-symphony.exe` and
+  `D:\Git\codex-harness-symphony\target\debug\harness-cli.exe`.
+- After the repo-local CLI refresh succeeds, run `harness-symphony doctor`
+  before any pilot run.

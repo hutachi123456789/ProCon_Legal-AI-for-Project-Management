@@ -1,0 +1,29 @@
+version: 1
+
+symphony:
+  single_active_run: true
+
+agent:
+  adapter: codex
+  timeout_minutes: 120
+
+pull_request:
+  create: ask
+  provider: github
+  draft_for:
+    - blocked
+    - needs_intake
+    - partial
+
+runs:
+  allow_here_for_tiny: true
+  compact_keep_last: 50
+
+cleanup:
+  keep_failed_worktrees: true
+  cleanup_after_sync: false
+
+auto:
+  source: harness-db
+  poll_interval_seconds: 30
+  max_attempts: 3
