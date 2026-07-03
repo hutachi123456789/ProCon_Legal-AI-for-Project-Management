@@ -32,6 +32,18 @@ proof debt: implemented product behavior without automated proof remains
 | PROCON-MANAGER-QA | Manager questions produce answers with stored evidence references | no | no | no | no | in_progress | `docs/legal-intelligence-agent-design.md`, `ManagerQuestion`, `AgentAnswer`, `EvidenceReference`; no automated proof |
 | PROCON-AUDIT-TRAIL | Approval, contract, milestone, cost, escalation, and legal actions are auditable | no | no | no | no | in_progress | `apps/api/src/services/audit.ts`, `apps/api/src/routes/audit-logs.ts`; no automated proof |
 
+## Planned Product-Agent Rows
+
+| Story | Product agent | Lane | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| US-P01 | Contract Q&A agent | normal | planned | `docs/stories/epics/E01-product-agents/US-P01-contract-q-and-a-agent-first-slice.md` |
+| US-P02 | Legal review agent | high-risk | planned | `docs/stories/epics/E01-product-agents/README.md` |
+| US-P03 | Compliance decision agent | high-risk | planned | `docs/stories/epics/E01-product-agents/README.md` |
+| US-P04 | Approval orchestration agent | high-risk | planned | `docs/stories/epics/E01-product-agents/README.md` |
+| US-P05 | Contract intake agent | normal | planned | `docs/stories/epics/E01-product-agents/US-P05-contract-intake-agent-first-slice.md` |
+| US-P06 | Milestone operations agent | normal | planned | `docs/stories/epics/E01-product-agents/README.md` |
+| US-P07 | Audit narrative agent | normal | planned | `docs/stories/epics/E01-product-agents/README.md` |
+
 ## Evidence Rules
 
 - Unit proof covers pure domain and application rules.
