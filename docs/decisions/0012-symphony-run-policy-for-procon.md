@@ -60,17 +60,20 @@ Positive:
 
 Tradeoffs:
 
-- Symphony adoption pauses until Rust and a local `repository-harness` checkout
-  are available.
+- Symphony adoption pauses until `harness-symphony` can be built or otherwise
+  provided.
 - Worktree runs may need dependency install time unless a shared pnpm store is
   configured.
 - CI green status still requires a real branch push or pull request.
 
 ## Follow-Up
 
-- Install or expose a Rust toolchain with `cargo` and `rustc` on PATH.
-- Provide or clone a local `repository-harness` checkout containing
-  `harness-symphony`.
+- Resolve the local Windows execution denial for Cargo-generated
+  `build-script-build.exe` helpers, or build `harness-symphony` on another
+  trusted machine.
+- Reuse the D: setup created during Phase 6:
+  `D:\Git\codex-harness-symphony\repository-harness` on branch `develop`,
+  commit `5a0a62a`, with Rust homes under `D:\Git\codex-harness-symphony`.
 - Build `cargo build -p harness-symphony`, then resume Phase 6B.
 - After build succeeds, create `.harness/symphony.yml`, update `.gitignore`,
   and run `harness-symphony doctor` before any pilot run.
