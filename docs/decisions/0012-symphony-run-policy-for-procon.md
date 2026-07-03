@@ -68,9 +68,9 @@ Tradeoffs:
 
 ## Follow-Up
 
-- Resolve the local Windows execution denial for Cargo-generated
-  `build-script-build.exe` helpers, or build `harness-symphony` on another
-  trusted machine.
+- Resolve Microsoft Defender Exploit Guard rule
+  `01443614-CD74-433A-B99E-2ECDC07BFC25` for trusted local Cargo build outputs,
+  or build `harness-symphony` on another trusted machine.
 - Reuse the D: setup created during Phase 6:
   `D:\Git\codex-harness-symphony\repository-harness` on branch `develop`,
   commit `5a0a62a`, with Rust homes under `D:\Git\codex-harness-symphony`.
