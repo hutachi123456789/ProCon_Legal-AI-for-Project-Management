@@ -4,7 +4,7 @@
 
 Phase 6 was started after Phase 5 planning artifacts were committed. This report
 covers prerequisite verification, the local Symphony run policy decision, the D:
-volume build, local Symphony configuration, and the remaining readiness blocker.
+volume build, local Symphony configuration, and the first local pilot smokes.
 
 ## Completed
 
@@ -36,59 +36,72 @@ volume build, local Symphony configuration, and the remaining readiness blocker.
 - Added `.harness/symphony.yml` using the Codex adapter, `single_active_run:
   true`, PR creation mode `ask`, and tiny-only `--here` allowance.
 - Added `.symphony/` to `.gitignore`.
+- Refreshed the repo-local `scripts/bin/harness-cli.exe` from the D: build after
+  the ProCon `scripts/bin` path was allowed locally.
+- `harness-symphony doctor` now passes all checks:
+  git, worktree, repo root, Harness DB, `harness-cli`, `HARNESS_DB_PATH`,
+  operation log, changeset sync, `.gitignore`, Codex agent adapter, and PR
+  adapter.
+- Ran an isolated prepare-only pilot for `US-SYM-001`; Symphony created a
+  worktree, copied Harness DB state, and wrote a run contract.
+- Ran a tiny `--here --prepare-only` pilot through temporary story
+  `US-SYM-TINY`; Symphony created a lightweight current-checkout run with an
+  isolated copied Harness DB.
+- Ran `harness-symphony sync`; it completed with `0 applied, 0 skipped, 0 total`.
+- Ran `harness-cli db rebuild --from .harness\changesets` against a temp DB; it
+  rebuilt successfully with `0 changeset(s), 0 operation(s)`.
 - Probed WSL as an alternate Linux build path. Only the special `docker-desktop`
   distro exists; installing Alpine build packages failed and the distro could
   not launch `/bin/sh` afterward in this session, so it is not a safe Phase 6
   build path.
 
-## Blocker
+## Current Status
 
-Phase 6B can now build and run the `harness-symphony` binary from the D: build
-directory, but the pilot sequence still cannot proceed yet.
+Phase 6B can now build and run `harness-symphony`, and `doctor` is green.
+Prepare-only pilots succeeded for both isolated worktree and tiny `--here`
+paths.
 
-The current blocker is the repo-local `scripts/bin/harness-cli.exe`. Symphony
-doctor requires `scripts/bin/harness-cli` to support `HARNESS_DB_PATH` isolation
-and operation-log changesets. The current ProCon binary is older and fails those
-checks:
+The remaining blocker is the full execute/PR pilot path. This Symphony build
+exposes `run --prepare-only`, but it does not expose a CLI command to continue
+or cancel an already prepared run. Running the same story after prepare-only
+tries to create a new run and fails on the active lock:
 
 ```text
-[FAIL] HARNESS_DB_PATH - harness-cli did not isolate writes to HARNESS_DB_PATH
-[FAIL] operation log - harness-cli did not write an operation log
+error: active run already exists: run_1783097200265089700_24448_0.
+Finish, cancel, or fail that run before starting another.
 ```
 
-The matching upstream `harness-cli.exe` was built successfully under D:, but a
-copy placed under `C:\ProCon_Legal-AI-for-Project-Management\scripts\bin` is
-blocked by Microsoft Defender Exploit Guard with `Access is denied`. A symlink
-from the repo to the D: binary was also unavailable because creating symlinks
-requires administrator privileges in this session.
+Both prepared runs were therefore recorded as `cancelled` in local Symphony
+state after writing review artifacts. Backlog #8 now tracks adding
+`runs continue <run_id>` and `runs cancel <run_id>`, or equivalent behavior.
 
 The plan explicitly says to stop at 6B and record a blocker instead of working
 around missing or unusable Symphony prerequisites.
 
 ## Not Attempted
 
-- Did not replace `scripts/bin/harness-cli.exe` because the copied newer binary
-  is blocked from executing under the repo path.
-- Did not run prepare-only, tiny `--here`, normal worktree, PR, sync, or rebuild
-  pilots.
+- Did not launch the full Codex agent execution pilot from a prepared run because
+  the CLI lacks a continue command for prepared runs.
+- Did not create a PR because PR creation requires a finished run.
+- Did not run review/sync on a real changeset because prepare-only runs did not
+  produce a changeset.
 
 ## Resume Steps
 
-1. Allow trusted binaries copied into
-   `C:\ProCon_Legal-AI-for-Project-Management\scripts\bin`, or apply the same
-   administrator-approved Defender ASR allowance to the ProCon repo path.
-2. Copy the rebuilt upstream `harness-cli.exe` from
-   `D:\Git\codex-harness-symphony\target\debug\harness-cli.exe` to
-   `scripts/bin/harness-cli.exe`.
-3. Re-run
-   `D:\Git\codex-harness-symphony\target\debug\harness-symphony.exe doctor --repo-root C:\ProCon_Legal-AI-for-Project-Management`.
-4. Only after `doctor` succeeds, run the prepare-only, tiny `--here`, normal
-   worktree, PR, sync, and rebuild pilots.
+1. Add or obtain a Symphony command path to continue or cancel prepared runs.
+   Suggested upstream behavior: `runs continue <run_id>` and
+   `runs cancel <run_id>`, or make `run <story_id>` continue a matching prepared
+   run.
+2. Re-run an isolated normal story from prepare through full execution.
+3. When a run completes with a changeset, run PR creation/retry, human review,
+   sync, and rebuild against that real changeset.
+4. Keep `single_active_run: true` until those pilots are clean.
 
 Unresolved questions:
 
-- Who should approve or apply the Defender ASR exclusion for trusted binaries
-  copied into the ProCon repo path?
+- Should the missing prepared-run continue/cancel commands be implemented
+  upstream in `repository-harness`, or should Phase 6 use a different pilot
+  sequence that does not rely on prepare-only?
 - Does Docker Desktop need repair after the failed `docker-desktop` WSL package
   install attempt?
 - Should Phase 6 push/open a PR to obtain a real GitHub Actions green check

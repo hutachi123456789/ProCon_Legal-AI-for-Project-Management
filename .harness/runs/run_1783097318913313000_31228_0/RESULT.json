@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "run_id": "run_1783097318913313000_31228_0",
+  "story_id": "US-SYM-TINY",
+  "outcome": "cancelled",
+  "summary_path": ".harness/runs/run_1783097318913313000_31228_0/SUMMARY.md",
+  "validation": {
+    "commands": [
+      {
+        "command": "harness-symphony run US-SYM-TINY --here --prepare-only --repo-root C:\\ProCon_Legal-AI-for-Project-Management",
+        "result": "pass"
+      }
+    ]
+  }
+}

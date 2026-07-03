@@ -60,22 +60,21 @@ Positive:
 
 Tradeoffs:
 
-- Symphony adoption pauses until the repo-local `harness-cli` can be refreshed
-  with Symphony prerequisite support and `harness-symphony doctor` passes.
+- Symphony adoption pauses before full agent/PR pilots until prepared runs can
+  be continued or cancelled through first-class Symphony commands.
 - Worktree runs may need dependency install time unless a shared pnpm store is
   configured.
 - CI green status still requires a real branch push or pull request.
 
 ## Follow-Up
 
-- Allow trusted rebuilt Harness binaries under the ProCon repo path, or copy in
-  a trusted prebuilt `harness-cli` with `HARNESS_DB_PATH` and operation-log
-  support.
 - Reuse the D: setup created during Phase 6:
   `D:\Git\codex-harness-symphony\repository-harness` on branch `develop`,
   commit `5a0a62a`, with Rust homes under `D:\Git\codex-harness-symphony`.
 - Reuse the built D: binaries:
   `D:\Git\codex-harness-symphony\target\debug\harness-symphony.exe` and
   `D:\Git\codex-harness-symphony\target\debug\harness-cli.exe`.
-- After the repo-local CLI refresh succeeds, run `harness-symphony doctor`
-  before any pilot run.
+- `harness-symphony doctor` currently passes in ProCon after the repo-local
+  `harness-cli.exe` refresh.
+- Add or obtain a Symphony command path to continue/cancel prepared runs, then
+  finish the full agent, PR, review/sync, and rebuild pilots.

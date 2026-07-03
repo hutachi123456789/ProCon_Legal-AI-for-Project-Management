@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "run_id": "run_1783097318913313000_31228_0",
+  "mode": "execute",
+  "story_id": "US-SYM-TINY",
+  "lightweight": true,
+  "worktree": ".",
+  "harness_db_path": ".symphony/runs\\run_1783097318913313000_31228_0\\harness.db",
+  "env": {
+    "harness_db_path": ".symphony/runs\\run_1783097318913313000_31228_0\\harness.db",
+    "harness_run_id": "run_1783097318913313000_31228_0",
+    "harness_run_mode": "execute"
+  },
+  "required_outputs": [
+    ".harness/runs/run_1783097318913313000_31228_0/SUMMARY.md",
+    ".harness/runs/run_1783097318913313000_31228_0/RESULT.json"
+  ],
+  "result_json_schema": {
+    "outcome": "completed | blocked | needs_intake | partial | failed | cancelled",
+    "run_id": "run_1783097318913313000_31228_0",
+    "story_id": "US-SYM-TINY",
+    "summary_path": ".harness/runs/run_1783097318913313000_31228_0/SUMMARY.md",
+    "validation": {
+      "commands": [
+        {
+          "command": "exact validation command",
+          "result": "pass | fail | unavailable"
+        }
+      ],
+      "unavailable": "optional non-empty reason when commands cannot be run"
+    },
+    "version": 1
+  },
+  "forbidden_paths": [
+    "harness.db",
+    ".symphony/state.db",
+    ".symphony/runs/**",
+    ".symphony/worktrees/**"
+  ],
+  "agent_instructions": [
+    "Follow AGENTS.md and Harness docs.",
+    "Implement only the assigned story scope.",
+    "Use the copied harness.db.",
+    "Run the configured verification command when available.",
+    "Write RESULT.json with a top-level validation object, not validation_evidence. Use validation.commands[].result values pass, fail, or unavailable."
+  ]
+}
