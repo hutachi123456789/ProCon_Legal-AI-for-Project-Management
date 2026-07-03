@@ -45,10 +45,9 @@ proof debt: implemented product behavior without automated proof remains
 
 ## Proof Debt
 
-Phase 4 must introduce a runnable API test harness and CI before product-agent
-implementation starts. Priority targets:
+Phase 4 introduced a runnable API test harness and a minimal CI workflow before
+product-agent implementation starts. Remaining priority targets:
 
-1. `chunker.ts` via Vitest migration.
-2. `rag-computer.ts` or `diff/text-differ.ts` pure service tests.
-3. RBAC/multi-org isolation integration tests.
-4. Legal intelligence evidence-reference tests.
+1. RBAC/multi-org isolation integration tests.
+2. Legal intelligence evidence-reference tests.
+3. Contract diff service tests.

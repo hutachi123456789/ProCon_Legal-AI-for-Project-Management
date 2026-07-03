@@ -14,6 +14,8 @@ implementation.
 - Added story packet `docs/stories/US-001-introduce-vitest-to-api.md`.
 - Added deterministic RAG/status service proof for `rag-computer.ts`.
 - Added story packet `docs/stories/US-002-first-deterministic-service-proof.md`.
+- Added GitHub Actions workflow `.github/workflows/ci.yml`.
+- Added story packet `docs/stories/US-003-minimal-ci-workflow.md`.
 - Updated the static and durable test matrix evidence for
   `PROCON-AI-CHUNKING` and `PROCON-RAG-HEALTH`.
 - Registered the workspace-local Vitest binary as the `unit-test` tool.
@@ -22,6 +24,7 @@ implementation.
 
 | Command | Result |
 | --- | --- |
+| `pnpm install --frozen-lockfile` | passed locally |
 | `pnpm --filter api test` | passed, 2 files and 17 tests |
 | `NODE_OPTIONS=--max-old-space-size=8192 turbo lint --concurrency=1` | passed with existing web warnings |
 | `scripts/bin/harness-cli.exe tool check --name vitest` | present |
@@ -29,6 +32,7 @@ implementation.
 | `scripts/bin/harness-cli.exe story verify PROCON-AI-CHUNKING` | passed |
 | `scripts/bin/harness-cli.exe story verify US-002` | passed |
 | `scripts/bin/harness-cli.exe story verify PROCON-RAG-HEALTH` | passed |
+| `scripts/bin/harness-cli.exe story verify US-003` | passed |
 
 ## Notes
 
@@ -40,4 +44,10 @@ Parallel `story verify` runs also pressured the Vitest worker pool. The API
 test script now uses `--maxWorkers=1 --no-file-parallelism` so the same package
 command is reliable when Harness invokes it.
 
-Unresolved questions: none.
+The CI workflow has been validated locally by running the same command chain,
+but remote GitHub Actions green status is still pending until this branch is
+pushed or opened as a PR.
+
+Unresolved questions:
+
+- Has the remote GitHub Actions workflow passed on a real push or pull request?
