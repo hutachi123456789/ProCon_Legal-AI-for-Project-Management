@@ -16,6 +16,14 @@ interface ContractForStatus extends ContractWithMilestones {
   aiExtractionStatus: string;
 }
 
+function toNumber(value: number | string | { toNumber(): number }): number {
+  if (typeof value === 'object' && value !== null && 'toNumber' in value) {
+    return value.toNumber();
+  }
+
+  return Number(value);
+}
+
 export function computeContractRag(contract: ContractWithMilestones): RagStatus {
   const today = new Date();
   const overdueMilestones = contract.milestones.filter(
@@ -83,6 +91,8 @@ export function computeContractStatus(
 }
 
 function computeBurnRate(contract: ContractWithMilestones): number {
-  const totalSpent = contract.costEntries.reduce((sum, e) => sum + Number(e.amount), 0);
-  return Number(contract.contractValue) > 0 ? totalSpent / Number(contract.contractValue) : 0;
+  const totalSpent = contract.costEntries.reduce((sum, e) => sum + toNumber(e.amount), 0);
+  const contractValue = toNumber(contract.contractValue);
+
+  return contractValue > 0 ? totalSpent / contractValue : 0;
 }
