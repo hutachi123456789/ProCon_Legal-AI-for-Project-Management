@@ -99,6 +99,9 @@ volume build, local Symphony configuration, and the first completed local pilot.
   `story.add` changesets are idempotent when the story row already exists.
 - Added `.harness/changesets/0000-symphony-baseline.changeset.jsonl` so a fresh
   rebuild has the `US-SYM-001` story row before replaying the run changeset.
+- Ran `harness-cli db rebuild --from .harness\changesets` against a temporary
+  DB after the real run changeset was committed; it rebuilt successfully with 2
+  changeset(s) and 5 operation(s).
 
 ## Current Status
 
