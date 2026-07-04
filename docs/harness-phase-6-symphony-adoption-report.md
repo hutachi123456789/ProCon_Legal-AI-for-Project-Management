@@ -4,7 +4,7 @@
 
 Phase 6 was started after Phase 5 planning artifacts were committed. This report
 covers prerequisite verification, the local Symphony run policy decision, the D:
-volume build, local Symphony configuration, and the first local pilot smokes.
+volume build, local Symphony configuration, and the first completed local pilot.
 
 ## Completed
 
@@ -59,73 +59,83 @@ volume build, local Symphony configuration, and the first local pilot smokes.
   distro exists; installing Alpine build packages failed and the distro could
   not launch `/bin/sh` afterward in this session, so it is not a safe Phase 6
   build path.
+- Patched the local D: `repository-harness` checkout to add
+  `harness-symphony runs continue <run_id>` and
+  `harness-symphony runs cancel <run_id>`.
+- Patched the Codex adapter prompt to point Windows runs at
+  `scripts/bin/harness-cli.exe` when that binary exists.
+- Kept `turn-state:notFound:<turn_id>` observations nonfatal for live Codex
+  app-server runs; the adapter now continues to wait for completion instead of
+  failing a run that is still producing artifacts.
+- Ran `cargo fmt`, focused `harness-symphony` tests, and `cargo build -p
+  harness-symphony -p harness-cli` from the D: checkout.
+- Attempted the full `cargo test -p harness-symphony` suite. The local Windows
+  checkout still has unrelated failures from CRLF-sensitive expectations and
+  dirty-checkout assumptions; the focused lifecycle/adapter tests and builds
+  passed.
+- Verified first-class cancel with prepared run
+  `run_1783124104825639100_33676_0`; `runs cancel` marked it `cancelled` and
+  released the active lock without manual SQLite edits.
+- Completed isolated normal run `run_1783127057498639600_13196_0` for
+  `US-SYM-001` via `runs continue`.
+- The completed run wrote `.harness/runs/run_1783127057498639600_13196_0/`
+  artifacts, updated Harness evidence in its worktree DB, and produced a
+  reviewable changeset.
+- `harness-cli story verify US-SYM-001` passed inside the completed worktree:
+  `pnpm --filter api test` ran 2 test files and 17 tests successfully.
+- `harness-symphony doctor` passed after the completed pilot.
+- `harness-symphony pr create run_1783127057498639600_13196_0 --dry-run`
+  produced the expected title, summary body path, and changeset artifact path.
 
 ## Current Status
 
-Phase 6B can now build and run `harness-symphony`, and `doctor` is green.
-Prepare-only pilots succeeded for both isolated worktree and tiny `--here`
-paths. The Windows Codex spawn issue is fixed by the explicit `codex.cmd`
-configuration.
+Phase 6B can now build and run `harness-symphony`, `doctor` is green, and the
+normal isolated worktree path has completed once end to end. Prepared-run
+lifecycle control is available in the local D: checkout through `runs continue`
+and `runs cancel`; the prior manual `.symphony/state.db` lock-release workaround
+is no longer needed.
 
-The first remaining blocker is prepared-run lifecycle control. This Symphony
-build exposes `run --prepare-only`, but it does not expose a CLI command to
-continue or cancel an already prepared run. Running the same story after
-prepare-only tries to create a new run and fails on the active lock:
+The prior Codex app-server timeout/turn-state issue is resolved for the pilot
+path. Run `run_1783127057498639600_13196_0` observed real app-server activity,
+wrote the required artifacts, closed with `Outcome: completed`, and promoted
+the result summary back to the main checkout.
 
-```text
-error: active run already exists: run_1783097200265089700_24448_0.
-Finish, cancel, or fail that run before starting another.
-```
-
-Both prepared runs were therefore recorded as `cancelled` in local Symphony
-state after writing review artifacts. Backlog #8 now tracks adding
-`runs continue <run_id>` and `runs cancel <run_id>`, or equivalent behavior.
-
-The second remaining blocker appears after bypassing prepare-only and launching
-`harness-symphony run US-SYM-001` directly. Run
-`run_1783097864326898200_6240_0` started the Codex app-server successfully and
-recorded 504 app-server events, including `turn/started`, command output, and
-agent messages. It then failed after the configured timeout:
+The run's semantic Harness changeset remains in the isolated worktree branch
+until PR review:
 
 ```text
-error: codex app-server failed: timed out after 120 minute(s). Last app-server method: turn-state:notFound:019f28ea-6326-7bc0-8c8f-3fcd5213b9f2; events: 504; see C:\ProCon_Legal-AI-for-Project-Management\.harness\runs\run_1783097864326898200_6240_0\APP_SERVER_EVENTS.jsonl
+C:\ProCon_Legal-AI-for-Project-Management\.symphony\worktrees\run_1783127057498639600_13196_0\.harness\changesets\run_1783127057498639600_13196_0.changeset.jsonl
 ```
 
-The run did not produce the required
-`.harness/runs/run_1783097864326898200_6240_0/RESULT.json` in the worktree, so
-there was no changeset to promote, review, sync, or PR.
-
-The plan explicitly says to stop at 6B and record a blocker instead of working
-around missing or unusable Symphony prerequisites.
+The main checkout intentionally has only the promoted run result artifacts until
+that branch is reviewed, merged, and synced.
 
 ## Not Attempted
 
-- Did not create a PR because PR creation requires a finished run.
-- Did not run review/sync on a real changeset because neither prepare-only nor
-  direct full execution produced a completed changeset.
+- Did not create a live GitHub PR or push the Symphony worktree branch; only the
+  PR dry-run path was exercised.
+- Did not merge/sync the isolated run changeset into the main Harness DB because
+  that belongs after human review of the run branch.
+- Did not repair Docker Desktop in this pass; D: cargo builds were sufficient
+  for Symphony.
 
 ## Resume Steps
 
-1. Add or obtain a Symphony command path to continue or cancel prepared runs.
-   Suggested upstream behavior: `runs continue <run_id>` and
-   `runs cancel <run_id>`, or make `run <story_id>` continue a matching prepared
-   run.
-2. Investigate the Codex app-server adapter timeout where Symphony polls a
-   `turn_id` that is later reported as not found.
-3. Re-run an isolated normal story from prepare through full execution.
-4. When a run completes with a changeset, run PR creation/retry, human review,
-   sync, and rebuild against that real changeset.
-5. Keep `single_active_run: true` until those pilots are clean.
+1. Review and commit or upstream the local D: `repository-harness` changes:
+   `runs continue`, `runs cancel`, Windows `harness-cli.exe` prompt selection,
+   and nonfatal live `turn-state:notFound` observations.
+2. Decide whether to push/create the PR for
+   `symphony/run_1783127057498639600_13196_0`.
+3. After human review, merge the run branch and run `harness-symphony sync`
+   against the committed changeset.
+4. Run another normal story pilot after sync to confirm repeatability.
+5. Keep `single_active_run: true` until repeated pilots are clean.
 
 Unresolved questions:
 
-- Should the missing prepared-run continue/cancel commands be implemented
-  upstream in `repository-harness`, or should Phase 6 use a different pilot
-  sequence that does not rely on prepare-only?
-- Does the Symphony Codex adapter need to treat agent message completion,
-  command execution completion, or app-server disconnect differently instead of
-  relying on `thread/turns/list` for the active turn id?
-- Does Docker Desktop need repair after the failed `docker-desktop` WSL package
-  install attempt?
-- Should Phase 6 push/open a PR to obtain a real GitHub Actions green check
-  before Symphony pilots?
+- Should the local D: `repository-harness` changes be submitted upstream before
+  more ProCon Symphony pilots?
+- Should Docker Desktop still be repaired, or is the D: cargo path the accepted
+  Windows build path for this project?
+- Should Phase 6 push/open the completed Symphony run PR now, or keep the first
+  successful run local until one more repeatability pilot passes?

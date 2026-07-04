@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "run_id": "run_1783127057498639600_13196_0",
+  "story_id": "US-SYM-001",
+  "outcome": "completed",
+  "summary_path": ".harness/runs/run_1783127057498639600_13196_0/SUMMARY.md",
+  "validation": {
+    "commands": [
+      {
+        "command": "& C:\\ProCon_Legal-AI-for-Project-Management\\scripts\\bin\\harness-cli.exe story verify US-SYM-001",
+        "result": "pass"
+      },
+      {
+        "command": "node -e \"const fs=require('fs');const p='.harness/runs/run_1783127057498639600_13196_0/RESULT.json';const s='.harness/runs/run_1783127057498639600_13196_0/SUMMARY.md';const r=JSON.parse(fs.readFileSync(p,'utf8'));const ok=r.version===1&&r.run_id==='run_1783127057498639600_13196_0'&&r.story_id==='US-SYM-001'&&r.outcome==='completed'&&r.summary_path===s&&fs.existsSync(s)&&r.validation&&Array.isArray(r.validation.commands)&&r.validation.commands.every(c=>['pass','fail','unavailable'].includes(c.result))&&!('validation_evidence' in r);process.exit(ok?0:1);\"",
+        "result": "pass"
+      }
+    ]
+  }
+}
