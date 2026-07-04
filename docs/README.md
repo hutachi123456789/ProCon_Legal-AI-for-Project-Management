@@ -1,7 +1,7 @@
 # Documentation Map
 
-This directory holds the project harness and any product contract derived from a
-future user-provided spec.
+This directory holds the project harness, product contract, architecture notes,
+validation references, and durable implementation records for ProCon.
 
 ## Main Files
 
@@ -16,7 +16,8 @@ future user-provided spec.
 
 ## Folders
 
-- `product/`: current product truth, empty until a spec is derived.
+- `product/`: current product truth, including detailed architecture, features,
+  use cases, source hierarchy, and implementation surfaces.
 - `stories/`: feature packets and backlog.
 - `decisions/`: durable decisions and tradeoffs.
 - `demo/`: concrete walkthroughs that show how the harness transforms input
@@ -26,6 +27,8 @@ future user-provided spec.
 
 ## Current State
 
-Harness v0 exists before implementation. These docs define how the project will
-grow; they do not imply that app code, tests, CI, or deployment automation exist
-yet.
+ProCon has an implemented web/API/worker codebase with product documentation,
+Harness intake, trace records, and validation matrix support. Use
+`docs/product/README.md` as the product index, `docs/ARCHITECTURE.md` for
+boundary rules, and `scripts/bin/harness-cli query matrix` for current proof
+status.

@@ -4,6 +4,15 @@ This folder is the harness-facing index for product truth. It does not replace
 the existing ProCon documents; it points agents to the authoritative sources and
 the code paths that implement each surface.
 
+## Detailed Product Docs
+
+- `architecture.md` - current runtime, data, AI, security, worker, and evidence
+  architecture.
+- `features.md` - feature catalog with product purpose, users, status, and
+  implementation surfaces.
+- `use-cases.md` - actor/use-case catalog for project, contract, legal,
+  compliance, approval, audit, admin, and worker workflows.
+
 ## Source Hierarchy
 
 1. `README.md` - product summary, features, stack, setup, core schema, roles.
