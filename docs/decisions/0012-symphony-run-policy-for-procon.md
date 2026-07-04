@@ -60,8 +60,8 @@ Positive:
 
 Tradeoffs:
 
-- Symphony adoption pauses before full agent/PR pilots until prepared runs can
-  be continued or cancelled through first-class Symphony commands.
+- Symphony adoption depends on the local D: `repository-harness` checkout until
+  the required Windows and lifecycle fixes are upstreamed or released.
 - Worktree runs may need dependency install time unless a shared pnpm store is
   configured.
 - CI green status still requires a real branch push or pull request.
@@ -70,11 +70,17 @@ Tradeoffs:
 
 - Reuse the D: setup created during Phase 6:
   `D:\Git\codex-harness-symphony\repository-harness` on branch `develop`,
-  commit `5a0a62a`, with Rust homes under `D:\Git\codex-harness-symphony`.
+  with Rust homes under `D:\Git\codex-harness-symphony`.
 - Reuse the built D: binaries:
   `D:\Git\codex-harness-symphony\target\debug\harness-symphony.exe` and
   `D:\Git\codex-harness-symphony\target\debug\harness-cli.exe`.
-- `harness-symphony doctor` currently passes in ProCon after the repo-local
-  `harness-cli.exe` refresh.
-- Add or obtain a Symphony command path to continue/cancel prepared runs, then
-  finish the full agent, PR, review/sync, and rebuild pilots.
+- Local D: `repository-harness` fixes used by the successful pilot:
+  - `75aa0d3 feat: add Symphony run lifecycle controls`
+  - `25ba5fa fix: resolve Windows harness CLI during sync`
+  - `654d283 fix: make story changeset apply idempotent`
+- `harness-symphony doctor` currently passes in ProCon.
+- `US-SYM-001` completed through an isolated worktree run:
+  `run_1783127057498639600_13196_0`.
+- PR dry-run, local review, changeset sync, and rebuild-from-changesets proof
+  are complete. Live GitHub PR creation remains manual because
+  `pull_request.create` is intentionally `ask` during the pilot.
