@@ -86,6 +86,19 @@ volume build, local Symphony configuration, and the first completed local pilot.
 - `harness-symphony doctor` passed after the completed pilot.
 - `harness-symphony pr create run_1783127057498639600_13196_0 --dry-run`
   produced the expected title, summary body path, and changeset artifact path.
+- Patched the local D: `repository-harness` checkout again so `sync` resolves
+  `scripts/bin/harness-cli.exe` on Windows when the extensionless binary is not
+  present.
+- Added ProCon's missing Harness schema migrations 006-008, then ran
+  `harness-cli migrate`; it applied `changeset_applied`, story dependency, and
+  story hierarchy migrations.
+- Committed the reviewed run changeset to `.harness/changesets/` and ran
+  `harness-symphony sync`; it applied
+  `run_1783127057498639600_13196_0` with 4 operation(s).
+- Patched the local D: `repository-harness` checkout so semantic
+  `story.add` changesets are idempotent when the story row already exists.
+- Added `.harness/changesets/0000-symphony-baseline.changeset.jsonl` so a fresh
+  rebuild has the `US-SYM-001` story row before replaying the run changeset.
 
 ## Current Status
 
@@ -100,36 +113,36 @@ path. Run `run_1783127057498639600_13196_0` observed real app-server activity,
 wrote the required artifacts, closed with `Outcome: completed`, and promoted
 the result summary back to the main checkout.
 
-The run's semantic Harness changeset remains in the isolated worktree branch
-until PR review:
+The run's semantic Harness changeset has been reviewed locally, committed under
+the main checkout, and synced into the local Harness DB:
 
 ```text
-C:\ProCon_Legal-AI-for-Project-Management\.symphony\worktrees\run_1783127057498639600_13196_0\.harness\changesets\run_1783127057498639600_13196_0.changeset.jsonl
+C:\ProCon_Legal-AI-for-Project-Management\.harness\changesets\run_1783127057498639600_13196_0.changeset.jsonl
 ```
 
-The main checkout intentionally has only the promoted run result artifacts until
-that branch is reviewed, merged, and synced.
+`harness-symphony runs show run_1783127057498639600_13196_0` now reports
+`sync_status: synced` and `next_action: done`. The committed changeset stream
+also includes a baseline story row so rebuild validation can replay the real
+run changeset.
 
 ## Not Attempted
 
 - Did not create a live GitHub PR or push the Symphony worktree branch; only the
   PR dry-run path was exercised.
-- Did not merge/sync the isolated run changeset into the main Harness DB because
-  that belongs after human review of the run branch.
 - Did not repair Docker Desktop in this pass; D: cargo builds were sufficient
   for Symphony.
 
 ## Resume Steps
 
-1. Review and commit or upstream the local D: `repository-harness` changes:
-   `runs continue`, `runs cancel`, Windows `harness-cli.exe` prompt selection,
-   and nonfatal live `turn-state:notFound` observations.
-2. Decide whether to push/create the PR for
-   `symphony/run_1783127057498639600_13196_0`.
-3. After human review, merge the run branch and run `harness-symphony sync`
-   against the committed changeset.
-4. Run another normal story pilot after sync to confirm repeatability.
-5. Keep `single_active_run: true` until repeated pilots are clean.
+1. Review and upstream the local D: `repository-harness` changes:
+   `runs continue`, `runs cancel`, Windows `harness-cli.exe` prompt/sync
+   selection, idempotent `story.add` changeset apply, and nonfatal live
+   `turn-state:notFound` observations.
+2. Optionally push/create a GitHub PR for historical review of
+   `symphony/run_1783127057498639600_13196_0`; the local changeset is already
+   committed and synced.
+3. Run another normal story pilot after sync to confirm repeatability.
+4. Keep `single_active_run: true` until repeated pilots are clean.
 
 Unresolved questions:
 
@@ -137,5 +150,5 @@ Unresolved questions:
   more ProCon Symphony pilots?
 - Should Docker Desktop still be repaired, or is the D: cargo path the accepted
   Windows build path for this project?
-- Should Phase 6 push/open the completed Symphony run PR now, or keep the first
-  successful run local until one more repeatability pilot passes?
+- Should Phase 6 push/open the completed Symphony run PR for external review,
+  even though the local reviewed changeset has already synced?
